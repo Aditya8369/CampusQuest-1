@@ -113,7 +113,7 @@ export default function Navbar({
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b-4 border-pixel-border bg-card">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-3 sm:px-6">
           <a
             href="/explore"
@@ -121,17 +121,17 @@ export default function Navbar({
               e.preventDefault();
               onNavigate('/explore');
             }}
-            className="flex min-w-0 items-center gap-2 text-slate-900"
+            className="flex min-w-0 items-center gap-2 text-ink no-underline"
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">
+            <span className="font-pixel flex h-8 w-8 shrink-0 items-center justify-center border-2 border-pixel-border bg-accent text-[10px] font-bold text-white">
               CQ
             </span>
-            <h1 className="truncate text-base font-semibold tracking-tight sm:text-lg">
+            <h1 className="font-pixel truncate text-xs tracking-tight sm:text-sm">
               {appName}
             </h1>
           </a>
 
-          <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
+          <nav aria-label="Primary navigation" className="hidden items-center gap-1.5 md:flex">
             {visibleItems.map((item) => {
               const isActive = activeTab === item.id;
               return (
@@ -143,10 +143,10 @@ export default function Navbar({
                     e.preventDefault();
                     onNavigate(item.path);
                   }}
-                  className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                  className={`inline-flex items-center gap-2 border-2 px-3 py-1.5 text-xs font-semibold no-underline transition-colors ${
                     isActive
-                      ? 'bg-indigo-50 text-indigo-700'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                      ? 'border-pixel-border bg-muted-surface text-ink'
+                      : 'border-transparent text-ink-muted hover:border-pixel-border hover:text-ink'
                   }`}
                 >
                   <TabIcon id={item.id} />
@@ -157,17 +157,17 @@ export default function Navbar({
           </nav>
 
           <div
-            className="flex shrink-0 items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs"
+            className="flex shrink-0 items-center border-2 border-pixel-border bg-muted-surface p-0.5 text-xs"
             role="group"
             aria-label="Active role preview"
           >
             <button
               type="button"
               onClick={() => onRoleChange('student')}
-              className={`rounded-md px-2 py-1 font-medium transition-colors ${
+              className={`px-2 py-1 font-semibold transition-colors ${
                 role === 'student'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-500 hover:text-slate-800'
+                  ? 'bg-card text-ink'
+                  : 'text-ink-muted hover:text-ink'
               }`}
             >
               Student
@@ -175,10 +175,10 @@ export default function Navbar({
             <button
               type="button"
               onClick={() => onRoleChange('moderator')}
-              className={`rounded-md px-2 py-1 font-medium transition-colors ${
+              className={`px-2 py-1 font-semibold transition-colors ${
                 role === 'moderator'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-slate-500 hover:text-slate-800'
+                  ? 'bg-accent text-white'
+                  : 'text-ink-muted hover:text-ink'
               }`}
             >
               Mod
@@ -189,7 +189,7 @@ export default function Navbar({
 
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t-4 border-pixel-border bg-card md:hidden"
       >
         <div
           className={`mx-auto grid max-w-md ${
@@ -207,8 +207,8 @@ export default function Navbar({
                   e.preventDefault();
                   onNavigate(item.path);
                 }}
-                className={`flex min-w-0 flex-col items-center justify-center gap-0.5 px-1 py-2 text-[11px] font-medium transition-colors ${
-                  isActive ? 'text-indigo-600' : 'text-slate-500 hover:text-slate-900'
+                className={`flex min-w-0 flex-col items-center justify-center gap-0.5 px-1 py-2 text-[11px] font-semibold no-underline transition-colors ${
+                  isActive ? 'bg-muted-surface text-ink' : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 <TabIcon id={item.id} />

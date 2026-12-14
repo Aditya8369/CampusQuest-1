@@ -1,0 +1,81 @@
+@import 'nes.css/css/nes.min.css';
+
+:root {
+  --cq-surface: #f5f0e6;
+  --cq-surface-elevated: #fffdf7;
+  --cq-surface-muted: #e9e1d2;
+  --cq-text: #1c1917;
+  --cq-text-muted: #57534e;
+  --cq-border: #1c1917;
+  --cq-accent: #2563eb;
+  --cq-accent-contrast: #ffffff;
+  --cq-open: #16a34a;
+  --cq-closed: #dc2626;
+  --cq-xp: #d97706;
+  --cq-xp-bg: #fef3c7;
+  --cq-shadow: rgba(28, 25, 23, 0.16);
+}
+
+[data-theme='night'] {
+  --cq-surface: #121629;
+  --cq-surface-elevated: #1b213b;
+  --cq-surface-muted: #262e52;
+  --cq-text: #f4f1ea;
+  --cq-text-muted: #a8b2d1;
+  --cq-border: #7c89b8;
+  --cq-accent: #60a5fa;
+  --cq-accent-contrast: #0f172a;
+  --cq-open: #4ade80;
+  --cq-closed: #f87171;
+  --cq-xp: #fbbf24;
+  --cq-xp-bg: #3b2f13;
+  --cq-shadow: rgba(0, 0, 0, 0.45);
+}
+
+@theme {
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-body: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-surface: var(--cq-surface);
+  --color-card: var(--cq-surface-elevated);
+  --color-muted-surface: var(--cq-surface-muted);
+  --color-ink: var(--cq-text);
+  --color-ink-muted: var(--cq-text-muted);
+  --color-pixel-border: var(--cq-border);
+  --color-accent: var(--cq-accent);
+  --color-open: var(--cq-open);
+  --color-closed: var(--cq-closed);
+  --color-xp: var(--cq-xp);
+  --color-xp-bg: var(--cq-xp-bg);
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-body);
+    background-color: var(--cq-surface);
+    color: var(--cq-text);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-pixel {
+    font-family: var(--font-pixel);
+    letter-spacing: 0.02em;
+  }
+}
+
+.cq-pixel-box {
+  background-color: var(--cq-surface-elevated);
+  color: var(--cq-text);
+  border: 3px solid var(--cq-border);
+  box-shadow: 4px 4px 0 0 var(--cq-border);
+}
+
+.cq-pixel-btn {
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
